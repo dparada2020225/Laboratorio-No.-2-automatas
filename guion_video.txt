@@ -1,0 +1,174 @@
+GUION PARA EL VIDEO DE EJECUCION - LABORATORIO 2 (Problemas 2 y 3)
+Duracion objetivo: menos de 10 minutos. Video "no listado" en YouTube.
+
+Antes de grabar:
+- Ten abiertas dos ventanas: el editor de texto (para mostrar el .py y el
+  .txt de entrada) y la terminal donde vas a ejecutar los programas.
+- Ten listo el archivo ejemplos_infix.txt (problema 2) y
+  expresiones_problema1.txt (problema 3), ya guardados en sus carpetas.
+- Practica una vez sin grabar para medir el tiempo.
+
+
+=====================================================================
+0:00 - 0:20  INTRODUCCION
+=====================================================================
+(Habla a camara o solo con la pantalla compartida)
+
+"Hola, mi nombre es [TU NOMBRE]. Este es el video de ejecucion del
+Laboratorio 2 del curso de Teoria de la Computacion, correspondiente a
+los problemas 2 y 3: balanceo de expresiones infix con una pila, y el
+algoritmo de Shunting Yard para convertir expresiones regulares de
+infix a postfix."
+
+
+=====================================================================
+0:20 - 3:30  PROBLEMA 2: BALANCEO DE EXPRESIONES INFIX
+=====================================================================
+
+(Muestra el archivo balanceador.py en el editor, recorrelo brevemente)
+
+"Para el problema 2 implemente en Python un algoritmo que usa una pila
+para verificar si los simbolos de agrupacion parentesis, corchetes y
+llaves estan balanceados en una expresion infix. El programa lee cada
+linea de un archivo de texto, y por cada simbolo de apertura hace push
+a la pila; por cada simbolo de cierre revisa el tope de la pila para
+ver si coincide, y hace pop. Si el simbolo no coincide, o sobra algo en
+la pila al final, la expresion no esta balanceada."
+
+(Muestra el archivo ejemplos_infix.txt abierto en el editor)
+
+"Este es el archivo de entrada, con las expresiones de ejemplo del
+enunciado, una por linea."
+
+(Cambia a la terminal)
+
+"Ahora voy a ejecutar el programa indicandole este archivo."
+
+>>> Ejecutar en la terminal:
+    python balanceador.py ejemplos_infix.txt
+
+(Deja que corra, y ve señalando en pantalla mientras se imprime:)
+
+"Aqui pueden ver, linea por linea, cada push y cada pop con el estado
+completo de la pila en ese momento, y al final si quedo BALANCEADA o
+NO BALANCEADA. Por ejemplo en la linea 2 sobra un corchete de cierre,
+por lo que el programa detecta que no esta balanceada."
+
+(PRUEBA EN VIVO para demostrar que no esta "quemado"/hardcodeado)
+
+"Para demostrar que el programa procesa el archivo de forma dinamica y
+no tiene las respuestas fijas en el codigo, voy a agregar una linea
+nueva al archivo de ejemplo."
+
+>>> Agrega una linea nueva al final de ejemplos_infix.txt, por ejemplo:
+    (a(b)c
+
+(Guarda el archivo, vuelve a la terminal, ejecuta de nuevo)
+
+>>> Ejecutar de nuevo:
+    python balanceador.py ejemplos_infix.txt
+
+"Como pueden ver, ahora aparece esta nueva linea procesada, y el
+programa detecta correctamente que no esta balanceada porque falta
+cerrar el primer parentesis. Esto confirma que el programa lee el
+archivo en tiempo real y no tiene una salida fija."
+
+
+=====================================================================
+3:30 - 4:00  TRANSICION
+=====================================================================
+
+"Ahora paso al problema 3, el algoritmo de Shunting Yard."
+
+
+=====================================================================
+4:00 - 5:00  EXPLICACION BREVE DEL ALGORITMO SHUNTING YARD
+=====================================================================
+
+(Puedes leer esto casi textual, es la explicacion escrita del README)
+
+"El algoritmo de Shunting Yard, propuesto por Dijkstra, convierte una
+expresion de notacion infix a notacion postfix usando una pila
+auxiliar. Se recorre la expresion token por token: si es un operando,
+se manda directo a la salida. Si es un parentesis de apertura, se
+apila. Si es un parentesis de cierre, se sacan operadores de la pila
+hacia la salida hasta encontrar su apertura correspondiente, la cual
+se descarta. Y si es un operador, se comparan precedencias: mientras
+el operador en el tope de la pila tenga precedencia mayor o igual, se
+saca hacia la salida, y al final se apila el operador actual. Al
+terminar de leer toda la expresion, se vacia el resto de la pila hacia
+la salida."
+
+"En mi implementacion adapte el pseudocodigo de referencia para que
+soporte correctamente el caracter punto como literal, las secuencias
+escapadas con backslash, y las clases de caracteres como corchete a-e-
+cero-tres corchete, tratandolas como un solo simbolo."
+
+
+=====================================================================
+5:00 - 9:00  DEMOSTRACION PROBLEMA 3
+=====================================================================
+
+(Muestra shunting_yard.py brevemente, luego el archivo de entrada)
+
+"Este es el archivo de entrada, con las 8 expresiones regulares del
+problema 1."
+
+(Muestra expresiones_problema1.txt abierto)
+
+(Cambia a la terminal)
+
+>>> Ejecutar en la terminal:
+    python shunting_yard.py expresiones_problema1.txt
+
+(Ve señalando en pantalla mientras corre, elige 2 o 3 lineas para
+comentar con mas detalle, por ejemplo la (a) y la (h) que tiene el
+punto literal y la clase de caracteres)
+
+"Por cada linea el programa muestra los tokens detectados, la
+expresion con la concatenacion explicita insertada -que marco con el
+simbolo virgulilla- y la tabla paso a paso de la pila y la salida, y
+al final la expresion en formato postfix."
+
+"Por ejemplo en la expresion (h), que tiene el caracter punto y la
+clase de caracteres [ae03], pueden ver que se procesan correctamente
+como caracteres literales y no rompen el algoritmo."
+
+(PRUEBA EN VIVO para demostrar que no esta hardcodeado)
+
+"De nuevo, para demostrar que el programa no tiene resultados fijos,
+voy a agregar una expresion regular nueva al archivo."
+
+>>> Agrega una linea nueva al final de expresiones_problema1.txt, por
+    ejemplo:
+    (a | b)c*
+
+(Guarda, vuelve a la terminal, ejecuta de nuevo)
+
+>>> Ejecutar de nuevo:
+    python shunting_yard.py expresiones_problema1.txt
+
+"Aqui se ve que la nueva expresion tambien se proceso correctamente
+con su propia tabla de pasos y su postfix, confirmando que el programa
+esta leyendo el archivo dinamicamente."
+
+
+=====================================================================
+9:00 - 9:30  CIERRE
+=====================================================================
+
+"Con esto concluyo la demostracion de los problemas 2 y 3 del
+Laboratorio 2. Gracias por su atencion."
+
+(Deten la grabacion)
+
+
+=====================================================================
+NOTAS FINALES (no leer en el video)
+=====================================================================
+- Sube el video a YouTube como "No listado".
+- Pega el enlace en el README.md principal del repositorio (donde dice
+  "PENDIENTE - agregar enlace aqui").
+- Si el video se pasa de 10 minutos, recorta la explicacion teorica del
+  Shunting Yard (ya esta escrita en el README de problema3) y remite a
+  ella en vez de leerla completa en camara.
