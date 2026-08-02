@@ -9,7 +9,7 @@ Cada ejercicio vive en su propia branch, tal como pide el enunciado:
 
 ## Video de ejecución (Problemas 2 y 3)
 
-Video no listado en YouTube: **PENDIENTE — agregar enlace aquí**
+Video no listado en YouTube: https://youtu.be/L-neu_D3l88
 
 ## Cómo revisar cada solución
 
